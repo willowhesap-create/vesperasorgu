@@ -46,7 +46,7 @@ client.once(Events.ClientReady, () => {
                          bootTime.getMinutes().toString().padStart(2, '0');
 
     client.user.setPresence({
-        activities: [{ name: `.gg/conways| Son Res: ${restartSaati}` }],
+        activities: [{ name: `.gg/wellpd| Son Res: ${restartSaati}` }],
         status: 'online',
     });
 });
@@ -62,22 +62,22 @@ client.on(Events.MessageCreate, async message => {
         const panelEmbed = new EmbedBuilder()
             .setColor(COLOR_PANEL)
             .setAuthor({
-                name: 'Conways #Kingdom',
-                iconURL: 'https://cdn.discordapp.com/emojis/1509220458170421399.webp?size=96&animated=false'
+                name: 'LSPD #WELL',
+                iconURL: 'https://cdn.discordapp.com/emojis/1515679869734883389.webp?size=96'
             })
-            .setTitle('<:conway:1509220458170421399> Oyuncu Sorgu Paneli')
+            .setTitle('<:wellpd:1515679107961196686> Oyuncu Sorgu Paneli')
             .setDescription(
-                '<a:pikahi:1509222623349964852>  Aşağıdaki butonlardan birini seçin.\n\n' +
-                '**<:id:1509214302102487181> ID Sorgu**\n' +
+                '<a:pikahi:1515679232146149586>  Aşağıdaki butonlardan birini seçin.\n\n' +
+                '**<:id:1509212294624579714> ID Sorgu**\n' +
                 '> Sunucu ID numarasıyla oyuncu ara\n\n' +
-                '**<:isim:1509214322537005291> İsim Sorgu**\n' +
+                '**<:isim:1509212301604163745> İsim Sorgu**\n' +
                 '> Oyuncu adıyla arama yap\n\n' +
-                '**<a:dudurm:1509214295643394068> Sunucu Durumu**\n' +
+                '**<a:dudurm:1509212282830328008> Sunucu Durumu**\n' +
                 '> Anlık sunucu bilgilerini görüntüle\n\n' +
-                '**<:leader:1509221925409390792> Ekip Sıralaması**\n' +
+                '**<:leader:1515679602327162890> Ekip Sıralaması**\n' +
                 '> Sunucudaki En Aktif Ekipleri Sıralar'
             )
-            .setFooter({ text: 'Conways #Kingdom 𝐈̇𝐃 𝐒𝖝𝐑𝐆𝐔 𝗕𝗢𝗧𝗨' })
+            .setFooter({ text: 'LSPD #WELL 𝐈̇𝐃 𝐒𝖝𝐑𝐆𝐔 𝗕𝗢𝗧𝗨' })
             .setTimestamp();
 
         const row = new ActionRowBuilder().addComponents(
@@ -126,7 +126,7 @@ client.on(Events.MessageCreate, async message => {
 
         const duyuruEmbed = new EmbedBuilder()
             .setColor(0xC9A84C) 
-            .setAuthor({ name: '.gg/conways', iconURL: 'https://cdn.discordapp.com/emojis/1490815585192251544.webp?size=96' })
+            .setAuthor({ name: '.gg/wellpd', iconURL: 'https://cdn.discordapp.com/emojis/1515679869734883389.webp?size=96' })
             .setDescription(`\n${icerik}\n`)
             .setFooter({ text: `${message.author.tag} tarafından yayınlandı.`, iconURL: message.author.displayAvatarURL() })
             .setTimestamp();
@@ -166,7 +166,7 @@ client.on(Events.InteractionCreate, async interaction => {
         if (interaction.customId === 'panel_isim_sorgu') {
             const modal = new ModalBuilder().setCustomId('modal_isim_sorgu').setTitle('Isim ile Oyuncu Sorgula');
             modal.addComponents(new ActionRowBuilder().addComponents(
-                new TextInputBuilder().setCustomId('sorgu_deger').setLabel('Oyuncu Adi Gir').setPlaceholder('Ornek: Conways Flexer').setStyle(TextInputStyle.Short).setRequired(true).setMaxLength(50)
+                new TextInputBuilder().setCustomId('sorgu_deger').setLabel('Oyuncu Adi Gir').setPlaceholder('Ornek: WellPd Flexer').setStyle(TextInputStyle.Short).setRequired(true).setMaxLength(50)
             ));
             return interaction.showModal(modal);
         }
@@ -194,23 +194,23 @@ client.on(Events.InteractionCreate, async interaction => {
 
                 const statusEmbed = new EmbedBuilder()
                     .setColor(COLOR_GREEN)
-                    .setAuthor({ name: ' Conways #Kingdom - Sunucu Durumu', iconURL: 'https://cdn.discordapp.com/emojis/1509220458170421399.webp?size=96&animated=false' })
-                    .setDescription(`<:well:1509214329524977865>  WELLGUN\n> Anlık sunucu durumu aşağıda listelenmiştir.\n\n────────────────────────────────────`)
+                    .setAuthor({ name: ' LSPD #WELL - Sunucu Durumu', iconURL: 'https://cdn.discordapp.com/emojis/1515679869734883389.webp?size=96'})
+                    .setDescription(`<:well:1509212314459439104>  WELLGUN\n> Anlık sunucu durumu aşağıda listelenmiştir.\n\n────────────────────────────────────`)
                     .addFields(
-                        { name: '<:well:1509214329524977865> Sunucu Adı', value: `\`${vars.sv_projectName ?? 'WELLGUN #V8'}\``, inline: false },
-                        { name: '<:abcdsa:1509214278542954566> Durum', value: durum, inline: true },
-                        { name: '<:member:1509214324940476438> Oyuncu Sayısı', value: `\`${clients} / ${sv_maxclients}\``, inline: true },
-                        { name: '<:chest:1509214288659746886> Kaynak Sayısı', value: `\`${resources.length}\``, inline: true },
-                        { name: '<a:tatlii:1509214327733747915> Oyun Tipi', value: `\`${vars.gametype ?? 'Bilinmiyor'}\``, inline: true },
-                        { name: '<:map:1509214323933708288> Harita', value: `\`${vars.mapname ?? 'Bilinmiyor'}\``, inline: true },
-                        { name: '<:leader:1509221925409390792> Yönetim (Leaders)', value: `\`${vars.Leader ?? 'Bilinmiyor'}\``, inline: false },
-                        { name: '<:_develop_:1509222033265787083> Geliştiriciler', value: `\`${vars.Developer ?? 'Bilinmiyor'}\``, inline: false },
-                        { name: '<:dc:1509222186949283962> Discord', value: `${vars.Discord ?? 'Yok'}`, inline: true },
-                        { name: `<:chest:1509214288659746886> Doluluk  [${bar}]`, value: `%${Math.round((clients / sv_maxclients) * 100)} dolu`, inline: false },
-                        { name: '📜 Script Örnekleri', value: `\`\`\`${resources.length > 0 ? resources.slice(0, 10).join(', ') : 'Bulunmuyor'}... ve dahası\`\`\``, inline: false },
+                        { name: '<:well:1509212314459439104> Sunucu Adı', value: `\`${vars.sv_projectName ?? 'WELLGUN #V10'}\``, inline: false },
+                        { name: '<:abcdsa:1509212658614931738> Durum', value: durum, inline: true },
+                        { name: '<:member:1509212715451945000> Oyuncu Sayısı', value: `\`${clients} / ${sv_maxclients}\``, inline: true },
+                        { name: '<:chest:1509212666382516396> Kaynak Sayısı', value: `\`${resources.length}\``, inline: true },
+                        { name: '<a:tatlii:1509212731490828378> Oyun Tipi', value: `\`${vars.gametype ?? 'Bilinmiyor'}\``, inline: true },
+                        { name: '<:map:1509212708954705971> Harita', value: `\`${vars.mapname ?? 'Bilinmiyor'}\``, inline: true },
+                        { name: '<:leader:1515679602327162890> Yönetim (Leaders)', value: `\`${vars.Leader ?? 'Bilinmiyor'}\``, inline: false },
+                        { name: '<:develop:1515680775511605399> Geliştiriciler', value: `\`${vars.Developer ?? 'Bilinmiyor'}\``, inline: false },
+                        { name: '<:dc:1515680594414145587> Discord', value: `${vars.Discord ?? 'Yok'}`, inline: true },
+                        { name: `<:chest:1509212666382516396> Doluluk  [${bar}]`, value: `%${Math.round((clients / sv_maxclients) * 100)} dolu`, inline: false },
+                        { name: '<:script:1515680999269470208> Script Örnekleri', value: `\`\`\`${resources.length > 0 ? resources.slice(0, 10).join(', ') : 'Bulunmuyor'}... ve dahası\`\`\``, inline: false },
                         { name: '🕒 Bot Durumu', value: `Son Restart: \`${bootTime.toLocaleString('tr-TR')}\``, inline: false }
                     )
-                    .setFooter({ text: 'Conways #Kingdom 𝐈̇𝐃 𝐒𝖝𝐑𝐆𝐔' })
+                    .setFooter({ text: 'LSPD #WELL 𝐈̇𝐃 𝐒𝖝𝐑𝐆𝐔' })
                     .setTimestamp();
 
                 return interaction.editReply({ embeds: [statusEmbed] });
@@ -272,10 +272,10 @@ client.on(Events.InteractionCreate, async interaction => {
         const tipLabel = tip === 'id' ? `ID: ${deger}` : `İsim: ${deger}`;
         const embed = new EmbedBuilder()
             .setColor(COLOR_GOLD)
-            .setAuthor({ name: 'Conways #Kingdom - Sorgu Sonucu' })
+            .setAuthor({ name: 'LSPD #WELL - Sorgu Sonucu' })
             .setTitle(`${SERVER_LABEL}  |  ${tipLabel}`)
             .setDescription(`> **${results.length}** oyuncu bulundu\n\n${'─'.repeat(36)}\n\n${lines}\n\n${'─'.repeat(36)}`)
-            .setFooter({ text: 'Conways #Kingdom | İYİ OYUNLAR' })
+            .setFooter({ text: 'LSPD #WELL | İYİ OYUNLAR' })
             .setTimestamp();
 
         try {
@@ -321,7 +321,7 @@ function generateFirstWordEkipEmbed(players) {
         descriptionText += `*Şu anda ismi ortak bir tag ile başlayan (en az 2 kişi) bir ekip bulunamadı.*`;
     } else {
         aktifEkipler.slice(0, 15).forEach((ekip, index) => {
-            let kupa = '<:sar:1509231609625444604>';
+            let kupa = '<:sar:1515681122447785984>';
             const duzgunTag = ekip.orjinalTag.charAt(0).toUpperCase() + ekip.orjinalTag.slice(1);
             descriptionText += `${kupa} **${index + 1}.** \`${duzgunTag}\`  ➔  **${ekip.adet}** Aktif Oyuncu\n`;
         });
@@ -331,10 +331,10 @@ function generateFirstWordEkipEmbed(players) {
 
     return new EmbedBuilder()
         .setColor(0x9B59B6)
-        .setAuthor({ name: 'Conways #Kingdom - Giriş Tagı Sıralaması', iconURL: 'https://cdn.discordapp.com/emojis/1509220458170421399.webp?size=96' })
+        .setAuthor({ name: 'LSPD #WELL - Giriş Tagı Sıralaması', iconURL: 'https://cdn.discordapp.com/emojis/1515679869734883389.webp?size=96' })
         .setDescription(descriptionText)
         .setTimestamp()
-        .setFooter({ text: 'Conways #Kingdom | Aktif Ekipler Sıralaması' });
+        .setFooter({ text: 'LSPD #WELL | Aktif Ekipler Sıralaması' });
 }
 
 function errorEmbed(msg) {
@@ -349,7 +349,7 @@ async function sendLog(interaction, tip, deger, sonuc) {
         await ch.send({
             embeds: [new EmbedBuilder()
                 .setColor(COLOR_LOG)
-                .setAuthor({ name: 'Conways - Sorgu Log' })
+                .setAuthor({ name: 'WellPd - Sorgu Log' })
                 .addFields(
                     { name: 'Kullanan',  value: `${interaction.user} (${interaction.user.tag})`, inline: false },
                     { name: 'Sunucu',    value: SERVER_LABEL,        inline: true },
